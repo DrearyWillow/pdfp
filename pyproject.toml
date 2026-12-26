@@ -20,15 +20,21 @@ pdfp = "pdfp.main:main"
 
 [dependency-groups]
 dev = [
-    "basedpyright>=1.39.10",
-    "mypy>=2.3.1",
+    "pyrefly>=1.5.3",
     "ruff>=0.16.5",
 ]
 
-[tool.pyright]
-typeCheckingMode = "strict"
-venvPath = "."
-venv = ".venv"
+[tool.pyrefly]
+preset = "strict"
+infer-with-first-use = false
+
+[tool.pyrefly.errors]
+missing-override-decorator = "ignore"
+unknown-variable-type = "error"
+unknown-argument-type = "error"
+unknown-return-type = "error"
+unknown-attribute-type = "error"
+unknown-from-error = "error"
 
 [tool.ruff]
 line-length = 120

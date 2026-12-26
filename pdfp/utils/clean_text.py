@@ -12,7 +12,7 @@ def clean_text(file: str) -> str | None:
 
     if path.suffix.lower() == ".pdf":
         with pymupdf.open(file) as doc:
-            all_text = [cast("str", page.get_text()) for page in doc]  # pyright: ignore[reportUnknownMemberType]
+            all_text = [cast("str", page.get_text()) for page in doc]
             text = "\n".join(all_text)
     elif path.suffix.lower() == ".txt":
         text = path.read_text(encoding="utf-8")

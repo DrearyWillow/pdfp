@@ -65,7 +65,7 @@ class Converter(QObject):
             temp = doc.convert_to_pdf()
             pdf = pymupdf.open("pdf", temp)
 
-            pdf.set_toc(doc.get_toc())  # pyright: ignore[reportUnknownMemberType]
+            pdf.set_toc(doc.get_toc())
 
             # link processing
             for page in doc:
